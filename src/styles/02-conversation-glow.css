@@ -1,0 +1,159 @@
+/* Region 2: Hairline Header, Draft Project Polish & Quantized 8x8 Bayer Ambient Glow */
+[data-chat-header] {
+  border-bottom: .5px solid var(--line) !important;
+  font-size: 14px;
+  transition: border-color .2s var(--ease-out), background-color .2s var(--ease-out);
+}
+
+[data-draft-project-trigger] {
+  cursor: pointer;
+  transition: color .16s var(--ease-out), background-color .16s var(--ease-out);
+}
+
+h1 [data-draft-project-trigger] {
+  color: var(--pk, var(--o)) !important;
+  font-weight: 500 !important;
+  text-decoration: underline dotted 2px !important;
+  text-decoration-color: color-mix(in srgb, var(--pk, var(--o)) 45%, transparent) !important;
+  text-underline-offset: .14em !important;
+
+  &:hover,
+  &[data-popup-open] {
+    text-decoration-style: solid !important;
+    text-decoration-color: var(--pk, var(--o)) !important;
+  }
+}
+
+p > [data-draft-project-trigger] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px;
+  padding: 3px 9px !important;
+  border-radius: 7px !important;
+  font-size: 13px !important;
+  color: var(--mu) !important;
+  text-decoration: none !important;
+
+  &:hover,
+  &[data-popup-open] {
+    background: var(--srh) !important;
+    color: var(--hi) !important;
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    background: currentColor;
+  }
+
+  &::before {
+    flex: 0 0 13px;
+    width: 13px;
+    height: 13px;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+
+  &::after {
+    flex: 0 0 10px;
+    width: 10px;
+    height: 10px;
+    opacity: .7;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+}
+
+[data-workspace-area=conversation] {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+[data-workspace-area=conversation] :is([data-timeline-root], [data-timeline-loading="true"]) {
+  background-color: transparent !important;
+}
+
+/* Module A: Cozy Day/Night Empty-Thread Welcome Hero (zero :has(), zero layout interference) */
+[data-chat-composer-overlay] h1 {
+  letter-spacing: -.02em;
+  animation: lcHeroIn .36s var(--ease-out);
+
+  &::before {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 26px;
+    margin: 0 auto 10px;
+    background: var(--o);
+    opacity: .88;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 26' fill='none' stroke='black' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 5.5A7.5 7.5 0 1 0 28.5 16.8A6.2 6.2 0 1 1 21 5.5Z'/%3E%3Cpath d='M9.5 7v2.4M8.3 8.2h2.4M30.5 7.5v1.8M29.6 8.4h1.8'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+
+  &::after {
+    content: "夜色温柔，小柴和灯笼陪你慢慢把想法变成现实。";
+    display: block;
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 420;
+    line-height: 1.5;
+    letter-spacing: .02em;
+    color: var(--mu);
+  }
+}
+
+:where(:root:not(.dark)) [data-chat-composer-overlay] h1 {
+  &::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 26' fill='none' stroke='black' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 20h26M12.5 20a6.5 6.5 0 0 1 13 0M19 5.5v3M10.5 9.2l2.1 2.1M27.5 9.2l-2.1 2.1'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+
+  &::after {
+    content: "咖啡正好，慢慢把想法写成现实。";
+  }
+}
+
+@media (max-height: 700px) {
+  [data-chat-composer-overlay] h1 {
+    &::before {
+      height: 20px;
+      margin-bottom: 6px;
+    }
+
+    &::after {
+      margin-top: 4px;
+    }
+  }
+}
+
+@keyframes lcHeroIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* Quantized 8x8 Bayer ordered-dither half-circle ambient glow behind composer */
+[data-workspace-area=conversation]::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 240px;
+  contain: strict;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHZpZXdCb3g9IjAgMCA4IDgiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+PGcgZmlsbD0iI2ZmZiI+PHBhdGggb3BhY2l0eT0iLjAwNSIgZD0iTTEgMWgxdjFIMXpNNSAxaDF2MUg1ek0zIDNoMXYxSDN6TTcgM2gxdjFIN3pNMSA1aDF2MUgxek01IDVoMXYxSDV6TTMgN2gxdjFIM3pNNyA3aDF2MUg3eiIvPjxwYXRoIG9wYWNpdHk9Ii4wMDkiIGQ9Ik0zIDFoMXYxSDN6TTcgMWgxdjFIN3pNMSAzaDF2MUgxek01IDNoMXYxSDV6TTMgNWgxdjFIM3pNNyA1aDF2MUg3ek0xIDdoMXYxSDF6TTUgN2gxdjFINXoiLz48cGF0aCBvcGFjaXR5PSIuMDEzIiBkPSJNMCAxaDF2MUgwek00IDFoMXYxSDR6TTIgM2gxdjFIMnpNNiAzaDF2MUg2ek0wIDVoMXYxSDB6TTQgNWgxdjFINHpNMiA3aDF2MUgyek02IDdoMXYxSDZ6Ii8+PHBhdGggb3BhY2l0eT0iLjAxOCIgZD0iTTIgMWgxdjFIMnpNNiAxaDF2MUg2ek0wIDNoMXYxSDB6TTQgM2gxdjFINHpNMiA1aDF2MUgyek02IDVoMXYxSDZ6TTAgN2gxdjFIMHpNNCA3aDF2MUg0eiIvPjxwYXRoIG9wYWNpdHk9Ii4wMjMiIGQ9Ik0xIDBoMXYxSDF6TTUgMGgxdjFINXpNMyAyaDF2MUgzek03IDJoMXYxSDd6TTEgNGgxdjFIMXpNNSA0aDF2MUg1ek0zIDZoMXYxSDN6TTcgNmgxdjFIN3oiLz48cGF0aCBvcGFjaXR5PSIuMDI4IiBkPSJNMyAwaDF2MUgzek03IDBoMXYxSDd6TTEgMmgxdjFIMXpNNSAyaDF2MUg1ek0zIDRoMXYxSDN6TTcgNGgxdjFIN3pNMSA2aDF2MUgxek01IDZoMXYxSDV6Ii8+PC9nPjwvc3ZnPg=="),
+    radial-gradient(ellipse 38% 72% at 50% 100%, color-mix(in oklab, var(--o) var(--glow-core), transparent) 0%, transparent 100%),
+    radial-gradient(ellipse 68% 92% at 50% 100%, color-mix(in oklab, var(--o4) var(--glow-halo), transparent) 0%, color-mix(in oklab, var(--o) calc(var(--glow-halo) * .45), transparent) 52%, transparent 92%);
+  background-size: 8px 8px, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat;
+}
+
+/* Module E: Static handmade paper-stipple micro-grain warmth in Light mode */
+:where(:root:not(.dark)) [data-workspace-area=conversation]::before {
+  background-image:
+    radial-gradient(circle, color-mix(in srgb, var(--o) 14%, transparent) .65px, transparent .65px),
+    radial-gradient(ellipse 38% 72% at 50% 100%, color-mix(in oklab, var(--o) var(--glow-core), transparent) 0%, transparent 100%),
+    radial-gradient(ellipse 68% 92% at 50% 100%, color-mix(in oklab, var(--o4) var(--glow-halo), transparent) 0%, color-mix(in oklab, var(--o) calc(var(--glow-halo) * .45), transparent) 52%, transparent 92%);
+  background-size: 10px 10px, 100% 100%, 100% 100%;
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="8" x2="84" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#252320"/>
+      <stop offset="1" stop-color="#171615"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="0.5" cy="0.52" r="0.46">
+      <stop offset="0" stop-color="#DF7A58" stop-opacity="0.28"/>
+      <stop offset="0.65" stop-color="#DF7A58" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#DF7A58" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="88" height="88" rx="22" fill="url(#bg)" stroke="#DF7A58" stroke-opacity="0.32" stroke-width="1.5"/>
+  <rect x="6" y="6" width="84" height="84" rx="20" stroke="#FFF5D6" stroke-opacity="0.07" stroke-width="1"/>
+  <circle cx="48" cy="48" r="36" fill="url(#aura)"/>
+  <g transform="translate(24 23) scale(4)" shape-rendering="crispEdges">
+    <path fill="#A84A2C" d="M2 1h2v1H2zM8 1h2v1H8zM1 2h1v6H1zM4 2h4v1H4zM10 2h1v6h-1zM2 8h1v1H2zM9 8h1v1H9zM3 9h6v1H3z"/>
+    <path fill="#D97757" d="M2 2h2v1H2zM8 2h2v1H8zM2 4h8v1H2zM2 5h1v1H2zM4 5h4v1H4zM9 5h1v1H9z"/>
+    <path fill="#F4A98A" d="M2 3h8v1H2z"/>
+    <path fill="#2B1914" d="M3 5h1v1H3zM8 5h1v1H8zM5 6h2v1H5z"/>
+    <path fill="#FF9C9C" d="M2 6h1v1H2zM9 6h1v1H9z"/>
+    <path fill="#FFF2E7" d="M3 6h2v3H3zM7 6h2v3H7zM2 7h1v1H2zM5 7h2v2H5zM9 7h1v1H9z"/>
+  </g>
+</svg>

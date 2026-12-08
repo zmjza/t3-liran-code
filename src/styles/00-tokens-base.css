@@ -1,0 +1,235 @@
+/* Region 1: Frozen Token Contract (3 Layers), Golden 896px Width & Accessibility */
+:root {
+  /* Layer 1: Primitives, Radii & Motion */
+  --o: #DF7A58;
+  --o4: #F1A084;
+  --pk: #F1A084;
+  --cta-bg: #CE6745;
+  --cta-hover: #D9714E;
+  --cta-active: #BC5938;
+  --cta-b: rgba(255, 255, 255, 0.12);
+  --hi: #F2F0EC;
+  --hi2: #FFFFFF;
+  --mu: #A29F99;
+  --mu2: #88857E;
+  --mu3: #96938D;
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --ease-lens: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layer 2: Semantic Surfaces, Borders & Shadows */
+  --sb: rgba(127, 127, 127, 0.1);
+  --sbb: rgba(255, 255, 255, 0.1);
+  --line: rgba(255, 255, 255, 0.085);
+  --srh: rgba(255, 255, 255, 0.055);
+  --cb: rgba(255, 255, 255, 0.08);
+  --code-bg: #1B1A18;
+  --bubble-bg: #272522;
+  --bubble-b: rgba(255, 255, 255, 0.08);
+  --bubble-sh: 0 1px 4px rgba(0, 0, 0, 0.2);
+  --card-bg: #22211E;
+  --card-sh: inset 0 1px 0 var(--spec-line), 0 6px 18px -8px rgba(0, 0, 0, 0.38);
+  --pop: #282623;
+  --pop-glass: rgba(40, 38, 35, 0.92);
+  --pop-b: rgba(255, 255, 255, 0.11);
+  --pop-sh: 0 16px 36px -8px rgba(0, 0, 0, 0.56);
+  --pop-full: var(--pop-sh), inset 0 1px 0 var(--spec-line);
+  --sh: rgba(0, 0, 0, 0.36);
+  --foot: rgba(23, 22, 21, 0.78);
+  --seg: #3A3733;
+  --seg-sh: 0 1px 4px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --track: rgba(255, 255, 255, 0.065);
+  --off: #34322E;
+  --offi: #7A7771;
+  --spec-line: rgba(255, 255, 255, 0.09);
+  --spec-strong: rgba(255, 255, 255, 0.16);
+
+  /* Layer 3: Composer & Glow Tokens */
+  --o-tint: color-mix(in srgb, var(--o) 12%, transparent);
+  --o-b: color-mix(in srgb, var(--o) 28%, transparent);
+  --o-b2: color-mix(in srgb, var(--o) 38%, transparent);
+  --composer-bg: #252320;
+  --composer-opacity: 95%;
+  --composer-blur: 0px;
+  --composer-sat: 1;
+  --composer-b: rgba(255, 255, 255, 0.11);
+  --composer-b-focus: color-mix(in srgb, var(--o) 62%, transparent);
+  --csh: 0 3px 12px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--spec-line);
+  --csh-focus: 0 6px 20px rgba(0, 0, 0, 0.34), 0 0 0 2.5px rgba(223, 122, 88, 0.2);
+  --glow-core: 15%;
+  --glow-halo: 8%;
+}
+
+:root:not(.dark) {
+  /* Layer 1: Primitives */
+  --o: #C96342;
+  --o4: #B85636;
+  --pk: #A3472A;
+  --cta-bg: #C96342;
+  --cta-hover: #BC5838;
+  --cta-active: #AD4E30;
+  --cta-b: rgba(145, 58, 30, 0.2);
+  --hi: #171614;
+  --hi2: #141311;
+  --mu: #68655E;
+  --mu2: #75726A;
+  --mu3: #6C6962;
+
+  /* Layer 2: Semantic Surfaces, Borders & Shadows */
+  --sb: #FFFFFF;
+  --sbb: #E4E0D4;
+  --line: rgba(20, 18, 14, 0.08);
+  --srh: rgba(20, 18, 14, 0.045);
+  --cb: #E5E1D6;
+  --code-bg: #F4F1E9;
+  --bubble-bg: #F2EFE7;
+  --bubble-b: rgba(180, 168, 150, 0.34);
+  --bubble-sh: 0 1px 2px rgba(25, 20, 14, 0.04);
+  --card-bg: #FFFFFF;
+  --card-sh: inset 0 1px 0 var(--spec-line), 0 4px 14px -6px rgba(25, 20, 14, 0.08);
+  --pop: #FFFFFF;
+  --pop-glass: rgba(255, 255, 255, 0.93);
+  --pop-b: rgba(20, 18, 14, 0.11);
+  --pop-sh: 0 14px 32px -8px rgba(25, 20, 14, 0.14);
+  --pop-full: var(--pop-sh), inset 0 1px 0 var(--spec-line);
+  --sh: rgba(25, 20, 14, 0.11);
+  --foot: rgba(244, 241, 233, 0.86);
+  --seg: #FFFFFF;
+  --seg-sh: 0 1px 2px rgba(20, 16, 12, 0.1);
+  --track: rgba(115, 108, 96, 0.1);
+  --off: #E6E2D8;
+  --offi: #8C8980;
+  --spec-line: rgba(255, 255, 255, 0.88);
+  --spec-strong: #FFFFFF;
+
+  /* Layer 3: Composer & Glow Tokens */
+  --composer-bg: #FFFFFF;
+  --composer-opacity: 97%;
+  --composer-blur: 0px;
+  --composer-sat: 1;
+  --composer-b: #E4E0D4;
+  --composer-b-focus: color-mix(in srgb, var(--o) 58%, transparent);
+  --csh: 0 2px 10px -2px rgba(25, 20, 14, 0.06), inset 0 1px 0 var(--spec-line);
+  --csh-focus: 0 4px 14px rgba(201, 99, 66, 0.12), 0 0 0 2.5px rgba(201, 99, 66, 0.15);
+  --glow-core: 11%;
+  --glow-halo: 6%;
+}
+
+/* Golden 896px (56rem) reading width for Comfortable mode; Wide & Full remain untouched */
+:root:not([data-chat-width="wide"], [data-chat-width="full"]) {
+  --chat-content-max-width: 56rem;
+}
+
+body {
+  font-family: "SF Pro Text", "PingFang SC", "Hiragino Sans GB", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+kbd,
+[data-slot=kbd],
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+code,
+pre,
+.chat-markdown-codeblock {
+  font-family: "SF Mono", ui-monospace, Menlo, Monaco, monospace;
+  font-feature-settings: "calt" 1;
+}
+
+svg.lucide {
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--o) 30%, transparent);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(127, 127, 127, 0.14);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background-color 0.2s var(--ease-out);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--o) 45%, rgba(127, 127, 127, 0.28));
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+[data-slot=scroll-area-thumb] {
+  background: rgba(127, 127, 127, 0.18) !important;
+  transition: background-color 0.2s var(--ease-out);
+}
+
+[data-slot=scroll-area-thumb]:hover {
+  background: color-mix(in srgb, var(--o) 45%, rgba(127, 127, 127, 0.32)) !important;
+}
+
+[data-slot=kbd] {
+  border-radius: var(--r-xs) !important;
+}
+
+[data-thread-terminal-drawer] {
+  border-top-color: var(--line) !important;
+}
+
+:where([data-slot=sidebar], [data-workspace-area=conversation], [data-workspace-area=panel]) :is(button, a):focus-visible {
+  outline: 1.5px solid var(--o-b2);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  :root:not(.dark) {
+    --pop-glass: var(--pop);
+    --composer-opacity: 100%;
+    --composer-blur: 0px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  [data-workspace-area=conversation]::before {
+    opacity: 0.42 !important;
+  }
+  :root {
+    --line: rgba(255, 255, 255, 0.22);
+    --pop-b: rgba(255, 255, 255, 0.28);
+  }
+  :root:not(.dark) {
+    --line: rgba(20, 18, 14, 0.22);
+    --pop-b: rgba(20, 18, 14, 0.28);
+  }
+}
+
+@media (forced-colors: active) {
+  [data-workspace-area=conversation]::before {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
