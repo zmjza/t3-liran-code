@@ -17,7 +17,7 @@ Compatibility release for **T3 Code 0.1.16** — restores the redesigned model p
 
 ### Compatibility Audit
 
-- Rechecked every custom `data-*` attribute and `data-testid` used by the theme against the T3 Code 0.1.16 bundle; sidebar, composer, messages, right panel, terminal, usage dashboard, popovers, and theme hooks remain present.
+- Rechecked the theme's structural selectors against the T3 Code 0.1.16 bundle; sidebar, composer, messages, right panel, terminal, usage dashboard, popovers, and theme hooks remain present. Queued bubbles still match through `[data-thread-queue] div.border-dashed`; the older `data-queued-message-id` fallback is simply no longer emitted by the app.
 - Added a regression gate that fails the build if the provider sidebar is forced back to a 46px horizontal bar or the content layout stacks the rail above the list.
 
 ### Verification
