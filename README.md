@@ -4,12 +4,12 @@
 
 # T3 LiranCode
 
-**专为 T3 Code 打造的暖系红陶与原生光学界面主题（纯单文件 JSON · 深浅双模式）**
+**专为 T3 Code 打造的暖系红陶与原生光学界面主题（纯单文件 JSON · 深浅双模式 · 已适配 0.1.16 新版模型选择器）**
 
 [核心亮点](#亮点) · [界面预览](#界面预览) · [6 态像素伴侣](#3-6-态情绪像素柴犬--396px-模型驾驶舱) · [性能实测](#技术细节与性能实测可点击展开) · [快速安装](#快速安装指南-quick-start) · [常见问题](#常见问题-faq) · [开源协议与致谢](#开源协议与致谢)
 
 <p>
-  <a href="https://github.com/zmjza/t3-liran-code/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-DF7A58?style=flat-square" alt="Release v1.0.0" /></a>
+  <a href="https://github.com/zmjza/t3-liran-code/releases/tag/v1.1.0"><img src="https://img.shields.io/badge/Release-v1.1.0-DF7A58?style=flat-square" alt="Release v1.1.0" /></a>
   <img src="https://img.shields.io/badge/Pure%20JSON-0%20JS%20Injection-22211E?style=flat-square" alt="Pure JSON 0 JS" />
   <img src="https://img.shields.io/badge/Theme-Dark%20%26%20Light-C96342?style=flat-square" alt="Dark & Light" />
   <img src="https://img.shields.io/badge/Contrast-WCAG%20AA%20Verified-3D8B68?style=flat-square" alt="WCAG AA Verified" />
@@ -19,7 +19,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/screenshots/hero-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/screenshots/hero-light.png" />
-  <img src="./assets/screenshots/hero-dark.png" width="100%" alt="T3 LiranCode v1.0.0 深浅双模式界面总览" />
+  <img src="./assets/screenshots/hero-dark.png" width="100%" alt="T3 LiranCode v1.1.0 深浅双模式界面总览" />
 </picture>
 
 <sub>以上预览图均由仓库内置脚本加载真实构建的 <code>t3-lirancode.json</code>，对照 T3 Code 桌面端 DOM 结构在无头 Chrome Retina 环境下离线实拍。</sub>
@@ -39,8 +39,8 @@
 - **🐕 6 态交互情绪像素柴犬 + 日夜场景道具（纯 GPU 零重排）**：输入框右上角常驻原创像素小柴犬——白天守着**冒热气的热咖啡杯**、夜晚伴着**暖琥珀露营灯笼**；具备**待机小憩、悬停迎宾、聚焦倾听、打字 Q 弹雀跃、悬停发送蓄力起跳、AI 工作中撒欢巡逻** 6 种连贯情绪动作，配像素萤火虫 / 热气微粒与顶边暖光晕；全程仅驱动显卡 `transform` 与 `opacity` 并锁死 `contain: strict` 隔离，**零布局回流代价**。
 - **🗂️ 高质感侧栏重组与中文化自适应**：`Didot` 斜体艺术字 **`T3`** + 原味极简 **`LiranCode`**；两行对齐 **`搜索`** 框 + **`项目` / `新建对话 ⌘N`** 操作区；英文 `Pinned` / `Recents` 在中文客户端自动映射为 **`置顶` / `最近`**；未发送草稿呈现红陶虚线卡；弧形 L 拐角父子树线与全新 `SVG Mask` 极细底栏图标。
 - **🌅 日夜双景空白页开场 & 手作微颗粒纸感暖光**：新建空白对话时，白天展现极简红陶日出与“**咖啡正好，慢慢把想法写成现实。**”，黑夜展现弯月双星与“**夜色温柔，小柴和灯笼陪你慢慢把想法变成现实。**”，搭配夜间 `8×8 Bayer` 点阵柔光与白天静谧微点阵纸纹，告别平滑渐变 AI 塑料感。
-- **🎛️ 396px 光学模型驾驶舱 & 全站统一打磨**：`CSS Anchor Positioning` 物理滑动胶囊、横向 `Low ~ Ultra` 思考强度光轨、`Orchestrator` 棱镜高光、出版物级文件引用胶囊（`.chat-markdown-file-link`）、代码连字（`calt`）、思考卡片与子代理微交互、右侧预览面板、终端抽屉与用量看板三页全覆盖。
-- **⚡ 零卡顿极致性能架构**：仅保留 4 处轻量化 `backdrop-filter`、严格压控 19 处限定范围 `:has()`、全部动态锁死显卡合成层并完整支持 `prefers-reduced-motion` / `prefers-reduced-transparency` / `prefers-contrast: more` / `forced-colors: active`；无头 Chrome 实测输入框 `$` 技能弹窗延迟从 `6.40ms` 降至 **`2.40ms`**，长对话流式排版耗时降低 **`97.6%`**。
+- **🎛️ 396px 光学模型驾驶舱 & 全站统一打磨**：适配 T3 Code `0.1.16` 新版左侧平台竖排导航，收藏、平台图标、独立“添加平台”与模型列表全部可见可点；`CSS Anchor Positioning` 物理滑动胶囊、横向 `Low ~ Ultra` 思考强度光轨、`Orchestrator` 棱镜高光、出版物级文件引用胶囊（`.chat-markdown-file-link`）、代码连字（`calt`）、思考卡片与子代理微交互、右侧预览面板、终端抽屉与用量看板三页全覆盖。
+- **⚡ 零卡顿极致性能架构**：仅保留 4 处轻量化 `backdrop-filter`、严格压控 19 处限定范围 `:has()`、全部动态锁死显卡合成层并完整支持 `prefers-reduced-motion` / `prefers-reduced-transparency` / `prefers-contrast: more` / `forced-colors: active`；无头 Chrome 实测输入框 `$` 技能弹窗延迟从 `9.20ms` 降至 **`2.90ms`**，长对话流式排版耗时降低 **`97.7%`**。
 
 ---
 
@@ -69,7 +69,9 @@
 
 ### 3. 6 态情绪像素柴犬 & 396px 模型驾驶舱
 
-<img src="./assets/screenshots/companion-and-picker.png" width="100%" alt="六态像素伴侣、技能弹窗与 396px 模型选择器" />
+<img src="./assets/screenshots/companion-and-picker.png" width="100%" alt="六态像素伴侣、技能弹窗与适配 0.1.16 左侧平台竖排的 396px 模型选择器" />
+
+> T3 Code `0.1.16` 的模型选择器采用左侧竖排平台栏，并新增独立“添加平台”按钮。旧主题仍按 46px 横条覆盖，导致竖排内容被裁掉；本版本已按新结构重做分区，平台图标不再消失，搜索时平台栏也会按官方逻辑自动收起。
 
 | 交互状态 | 触发条件 | 小柴犬与场景道具实时反馈 | 渲染方式 |
 | :--- | :--- | :--- | :--- |
@@ -102,16 +104,16 @@
 <details>
 <summary><strong>技术细节与无头 Chrome 性能实测报告（点击展开）</strong></summary>
 
-### 重构前后真实 Chrome 无头基准对比（3 轮预热中位数）
+### v1.1.0 重构前后真实 Chrome 无头基准对比（3 轮预热中位数）
 
 由仓库自带的零依赖 CDP 脚本 [`scripts/benchmark.mjs`](./scripts/benchmark.mjs) 在本机 **Google Chrome（headless, 2x Retina）** 对照真实 `app.asar` DOM 结构实测：
 
-| 评测套件 | 重构前（Baseline） | 100 分重构版（v1.0.0） | 对比原生（Bare） | 核心提速 |
+| 评测套件 | 重构前（Baseline） | 兼容重构版（v1.1.0） | 对比原生（Bare） | 核心提速 |
 | :--- | :--- | :--- | :--- | :--- |
-| **主题 CSS 体积** | `74,244` 字符 | **`68,098` 字符** | 限额 `100,000` 字符 | **-8.3%**（已含全套五项新特性） |
-| **Suite 1 · 侧栏 240 行切换（60 轮）** | `1531.47ms`（算样式 `890.03ms`） | **`1119.17ms`（算样式 `154.68ms`）** | `1001.29ms` | 算样式 **`-82.6%`** |
-| **Suite 2 · 输入 + 120 技能弹窗（80 轮）** | `403.30ms`（`p95 = 6.40ms`） | **`74.70ms`（`p95 = 2.40ms`）** | `33.10ms`（`p95 = 1.40ms`） | 总耗时 **`-81.5%`** · 算样式 **`-85.3%`** |
-| **Suite 3 · 120 条长对话流式 + 用量双色** | `916.40ms`（算样式 `886.87ms`） | **`21.70ms`（算样式 `10.15ms`）** | `5.00ms` | 总耗时 **`-97.6%`** · 算样式 **`-98.9%`** |
+| **主题 CSS 体积** | `74,244` 字符 | **`69,284` 字符** | 限额 `100,000` 字符 | **-6.7%**（已含新版模型选择器兼容） |
+| **Suite 1 · 侧栏 240 行切换（60 轮）** | `1705.27ms`（算样式 `991.49ms`） | **`1150.25ms`（算样式 `189.38ms`）** | `1016.09ms` | 总耗时 **`-32.5%`** · 算样式 **`-80.9%`** |
+| **Suite 2 · 输入 + 120 技能弹窗（80 轮）** | `532.90ms`（`p95 = 9.20ms`） | **`99.20ms`（`p95 = 2.90ms`）** | `35.40ms`（`p95 = 1.60ms`） | 总耗时 **`-81.4%`** · 算样式 **`-85.8%`** |
+| **Suite 3 · 120 条长对话流式 + 用量双色** | `1020.20ms`（算样式 `973.61ms`） | **`23.60ms`（算样式 `11.28ms`）** | `5.60ms` | 总耗时 **`-97.7%`** · 算样式 **`-98.8%`** |
 
 ### 工程静态安全门禁（`node scripts/test.mjs`）
 
@@ -127,9 +129,11 @@
 
 ## 快速安装指南 (Quick Start)
 
+> 兼容性：`v1.1.0` 已针对 **T3 Code 0.1.16** 的新版模型选择器重做平台栏布局；若仍在使用更早版本，建议先升级 T3 Code 再导入。
+
 ### 方式一：直接导入主题 JSON（推荐，零依赖）
 
-1. 前往 **[Releases v1.0.0](https://github.com/zmjza/t3-liran-code/releases/tag/v1.0.0)** 下载 [`t3-lirancode.json`](./t3-lirancode.json)。
+1. 前往 **[Releases v1.1.0](https://github.com/zmjza/t3-liran-code/releases/tag/v1.1.0)** 下载 [`t3-lirancode.json`](./t3-lirancode.json)。
 2. 打开 **T3 Code** → 进入 **设置（Settings）→ 外观（Appearance）→ 添加主题（Add a theme）**。
 3. 拖入或选择 `t3-lirancode.json` 导入并启用 **T3 LiranCode**（支持跟随系统深/浅自动切换）。
 4. 若刚替换新版主题文件，在 T3 Code 窗口按下 **`⌘R`** 即可热刷新查看效果。
@@ -155,7 +159,7 @@ node scripts/test.mjs
 ## 常见问题 (FAQ)
 
 - **问：会影响打字速度、弹 `/` 或 `$` 菜单、长对话滚动性能吗？**
-  不会。所有高频率动态节点都加了 `contain: layout style` / `contain: strict` 隔离，消除了全树 `:has()` 扫描，实测单键极速响应保持在 `2.4ms` 级；你也可以随时运行 `node scripts/benchmark.mjs` 验证。
+  不会。所有高频率动态节点都加了 `contain: layout style` / `contain: strict` 隔离，消除了全树 `:has()` 扫描，实测单键极速响应保持在 `2.9ms` 级；你也可以随时运行 `node scripts/benchmark.mjs` 验证。
 - **问：为什么没有侧栏实时查余额 HUD 或 Canvas 星空背景？**
   为了做到**零侵入、绝对稳定、不改软件安装包且不加后台驻留进程**，`T3 LiranCode` 坚持纯官方 JSON 主题路线（0 JS）。未来 T3 Code 若官方开放插件 API，纯主题也不会与你的任何扩展冲突。
 - **问：支持英文和简体中文版 T3 Code 吗？**
@@ -207,7 +211,7 @@ t3-liran-code/
 │       ├── 02-conversation-glow.css       # 日夜开场徽章、8x8 Bayer 点阵与浅色微点阵暖光
 │       ├── 03-composer-pet.css            # 6 态情绪像素小柴、咖啡/灯笼、暖光溢出与微粒
 │       ├── 04-messages-markdown.css       # 思考暖纸卡、文件引用胶囊、混排护栏、右面板与终端
-│       ├── 05-popovers-model-picker.css   # 光学弹层、396px 模型驾驶舱、横排推理强度光轨
+│       ├── 05-popovers-model-picker.css   # 光学弹层、396px 模型驾驶舱、0.1.16 左侧平台栏、横排推理强度光轨
 │       └── 06-usage-dashboard.css         # 用量看板三页卡片与精密步速刻度条
 ├── CHANGELOG.md                           # 版本更新日志
 ├── LICENSE                                # MIT License

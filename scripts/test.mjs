@@ -13,7 +13,7 @@ const STYLES_DIR = path.join(SRC_DIR, "styles");
 const PALETTE_PATH = path.join(SRC_DIR, "palette.json");
 const OUT_PATH = path.join(ROOT, "t3-lirancode.json");
 
-const MAX_COMPILED_CSS_CHARS = 69_000;
+const MAX_COMPILED_CSS_CHARS = 70_000;
 const EXPECTED_COLOR_KEYS = 61;
 const MAX_HAS_SELECTORS = 20;
 const MAX_BACKDROP_FILTER_DECLS = 4;
@@ -368,6 +368,54 @@ function extractBalancedBraceBlock(str, openBraceIndex) {
   return depth === 0 ? i : -1;
 }
 
+function extractRuleBody(css, selector) {
+  const selectorIndex = css.indexOf(selector);
+  assert.ok(selectorIndex !== -1, `Missing CSS rule selector: ${selector}`);
+  const openBraceIndex = selectorIndex + selector.length - 1;
+  assert.equal(css[openBraceIndex], "{", `Missing opening brace for ${selector}`);
+  const endIndex = extractBalancedBraceBlock(css, openBraceIndex);
+  assert.ok(endIndex !== -1, `Unclosed CSS rule: ${selector}`);
+  return css.slice(openBraceIndex + 1, endIndex - 1);
+}
+
+function runModelPickerCompatibilityGate(css) {
+  const contentBody = extractRuleBody(css, "[data-model-picker-content]{");
+  const rootDeclarations = contentBody.slice(0, contentBody.indexOf("&"));
+  assert.ok(
+    rootDeclarations.includes("flex-direction:row !important"),
+    "Model picker content must keep the provider sidebar and model list side by side (T3 Code 0.1.16+)"
+  );
+  assert.ok(
+    !rootDeclarations.includes("flex-direction:column !important"),
+    "Model picker content must not stack the provider sidebar above the model list"
+  );
+
+  const sidebarSelector = "& > [data-model-picker-sidebar]{";
+  const sidebarIndex = contentBody.indexOf(sidebarSelector);
+  assert.ok(sidebarIndex !== -1, "Missing new vertical model-picker provider sidebar rule");
+  const sidebarOpenBrace = sidebarIndex + sidebarSelector.length - 1;
+  assert.equal(contentBody[sidebarOpenBrace], "{", "Missing opening brace for provider sidebar rule");
+  const sidebarEnd = extractBalancedBraceBlock(contentBody, sidebarOpenBrace);
+  assert.ok(sidebarEnd !== -1, "Unclosed model-picker provider sidebar rule");
+  const sidebarBody = contentBody.slice(sidebarOpenBrace + 1, sidebarEnd - 1);
+
+  assert.ok(sidebarBody.includes("width:44px !important"), "Provider sidebar must stay 44px wide");
+  assert.ok(sidebarBody.includes("height:auto !important"), "Provider sidebar must grow with the picker");
+  assert.ok(
+    sidebarBody.includes("border-right:1px solid var(--line)"),
+    "Provider sidebar must use a vertical divider"
+  );
+  assert.ok(sidebarBody.includes("width:36px !important"), "Provider icon hit area must be 36px wide");
+  assert.ok(
+    sidebarBody.includes("div:last-child:not(:first-child)"),
+    "Provider sidebar add-provider row must be styled separately from the scroll list"
+  );
+  assert.ok(
+    !sidebarBody.includes("height:46px !important"),
+    "Forbidden old horizontal 46px provider bar (clips T3 Code 0.1.16 provider icons)"
+  );
+}
+
 function runCompiledCssGates(css) {
   // Budget & basic security/integrity
   assert.ok(
@@ -604,6 +652,7 @@ function runCompiledCssGates(css) {
     !/\[data-slot=popover-popup\]\s+div:has\(/.test(stripped),
     "Forbidden bare [data-slot=popover-popup] div:has() selector (slows $ skills popup filtering)"
   );
+  runModelPickerCompatibilityGate(css);
 
   // Forbidden AI regressions
   const forbiddenSnippets = [

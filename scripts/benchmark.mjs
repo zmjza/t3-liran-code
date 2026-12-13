@@ -1046,18 +1046,19 @@ async function verifyComposerAndModelPickerInChrome(send, refactoredTheme, scree
         <div data-slot="popover-viewport">
           <div data-current="true">
             <div class="flex flex-col min-h-0">
-              <div data-model-picker-content="true">
+              <div data-model-picker-content="true" id="mp-content">
                 <div data-model-picker-sidebar="true">
-                  <div>
-                    <div class="min-h-full">
+                  <div class="min-h-0 flex-1 overflow-y-auto">
+                    <div class="relative flex min-h-full flex-col gap-1 p-1">
                       <div data-model-picker-provider="favorites"><button type="button" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg></button></div>
                       <div aria-hidden="true" class="border-b"></div>
                       <div data-model-picker-provider="openai"><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></button></div>
                       <div data-model-picker-provider="anthropic"><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/></svg></button></div>
                     </div>
                   </div>
+                  <div class="shrink-0 p-1 pt-0"><button type="button" id="mp-add-provider" aria-label="Add provider"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button></div>
                 </div>
-                <div>
+                <div id="mp-list" class="flex min-h-0 flex-1 flex-col overflow-hidden">
                   <label class="block"><div id="mp-search-wrap"><svg viewBox="0 0 24 24" width="14" height="14"><circle cx="11" cy="11" r="7"/></svg><input data-slot="combobox-input" placeholder="搜索模型..." /></div></label>
                   <div class="virtualized-scroll-fade">
                     <div data-slot="combobox-item" aria-selected="true" data-selected="true"><div data-slot="combobox-item-content"><div>SWE-2.1 · Devin</div></div><span data-slot="kbd">⌘2</span></div>
@@ -1118,6 +1119,16 @@ async function verifyComposerAndModelPickerInChrome(send, refactoredTheme, scree
         const secondRect = btns[1].getBoundingClientRect();
         const checkSvg = document.getElementById("mp-effort-check");
         const mpSearchWrap = document.getElementById("mp-search-wrap");
+        const mpContent = document.getElementById("mp-content");
+        const mpSidebar = document.querySelector("[data-model-picker-sidebar]");
+        const mpList = document.getElementById("mp-list");
+        const mpAddProvider = document.getElementById("mp-add-provider");
+        const mpProvider = document.querySelector("[data-model-picker-provider] button");
+        const mpContentRect = mpContent.getBoundingClientRect();
+        const mpSidebarRect = mpSidebar.getBoundingClientRect();
+        const mpListRect = mpList.getBoundingClientRect();
+        const mpProviderRect = mpProvider.getBoundingClientRect();
+        const mpAddProviderRect = mpAddProvider.getBoundingClientRect();
         return {
           drawerPos: getComputedStyle(drawer).position,
           drawerBottom: drawer.getBoundingClientRect().bottom,
@@ -1135,6 +1146,17 @@ async function verifyComposerAndModelPickerInChrome(send, refactoredTheme, scree
           effortSecondLeft: secondRect.left,
           effortCheckDisplay: getComputedStyle(checkSvg).display,
           mpSearchBorder: getComputedStyle(mpSearchWrap).borderTopWidth,
+          mpContentDir: getComputedStyle(mpContent).flexDirection,
+          mpContentWidth: mpContentRect.width,
+          mpSidebarWidth: mpSidebarRect.width,
+          mpSidebarHeight: mpSidebarRect.height,
+          mpSidebarRight: mpSidebarRect.right,
+          mpListLeft: mpListRect.left,
+          mpProviderWidth: mpProviderRect.width,
+          mpProviderHeight: mpProviderRect.height,
+          mpProviderCount: document.querySelectorAll("[data-model-picker-provider]").length,
+          mpAddProviderWidth: mpAddProviderRect.width,
+          mpAddProviderHeight: mpAddProviderRect.height,
         };
       })()`,
     })
@@ -1151,6 +1173,13 @@ async function verifyComposerAndModelPickerInChrome(send, refactoredTheme, scree
   assert.ok(Math.abs(checks.effortFirstTop - checks.effortSecondTop) <= 2 && checks.effortSecondLeft > checks.effortFirstWidth, "Effort pills stacked vertically instead of horizontal pills");
   assert.equal(checks.effortCheckDisplay, "none", "Effort level checkmark <svg> must be hidden");
   assert.ok(parseFloat(checks.mpSearchBorder) >= 0.9, `Model picker search input lost border: ${checks.mpSearchBorder}`);
+  assert.equal(checks.mpContentDir, "row", `Model picker must keep provider rail and list side by side, got ${checks.mpContentDir}`);
+  assert.ok(Math.abs(checks.mpSidebarWidth - 44) <= 1, `Provider rail width must stay 44px, got ${checks.mpSidebarWidth}`);
+  assert.ok(checks.mpSidebarHeight > 300, `Provider rail collapsed vertically: ${checks.mpSidebarHeight}px`);
+  assert.ok(checks.mpListLeft >= checks.mpSidebarRight - 1, "Model list must sit to the right of the provider rail");
+  assert.ok(checks.mpProviderWidth >= 30 && checks.mpProviderHeight >= 30, `Provider icon hit area too small: ${checks.mpProviderWidth}x${checks.mpProviderHeight}`);
+  assert.ok(checks.mpProviderCount >= 3, `Provider rail is missing entries: ${checks.mpProviderCount}`);
+  assert.ok(checks.mpAddProviderWidth >= 20 && checks.mpAddProviderHeight >= 20, `Add-provider button is not clickable: ${checks.mpAddProviderWidth}x${checks.mpAddProviderHeight}`);
 
   fs.mkdirSync(screenshotDir, { recursive: true });
   const { data } = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });

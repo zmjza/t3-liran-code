@@ -2,6 +2,41 @@
 
 All notable changes to **T3 LiranCode** will be documented in this file.
 
+## [1.1.0] - 2026-12-13
+
+Compatibility release for **T3 Code 0.1.16** — restores the redesigned model picker without changing the existing warm terracotta / charcoal / linen palette.
+
+### Fixed
+
+- **New model picker provider rail**
+  - T3 Code 0.1.16 uses a 44px vertical provider rail and a separate **Add provider** button.
+  - The previous 46px horizontal override squeezed that vertical content to a few pixels, hiding platform icons and making other platforms' models unreachable.
+  - The picker now keeps the provider rail and model list side by side, with a 36px icon hit area, a left terracotta active marker, a dedicated bottom add-provider row, and the existing full-width Reasoning panel underneath.
+- **Search field alignment**
+  - The model search wrapper now explicitly fills the list column, so the input stays aligned with model rows in the new layout.
+
+### Compatibility Audit
+
+- Rechecked every custom `data-*` attribute and `data-testid` used by the theme against the T3 Code 0.1.16 bundle; sidebar, composer, messages, right panel, terminal, usage dashboard, popovers, and theme hooks remain present.
+- Added a regression gate that fails the build if the provider sidebar is forced back to a 46px horizontal bar or the content layout stacks the rail above the list.
+
+### Verification
+
+- `node scripts/build.mjs --install && node scripts/test.mjs` — all gates pass.
+  - CSS `69,284 / 70,000` accepted budget (T3 Code limit `100,000`).
+  - `:has() = 19/20`, `backdrop-filter = 4/4`, `contain = 14`, 6 valid inline SVGs.
+  - `61 + 61` dark/light color slots pass WCAG AA contrast checks.
+- Headless Chrome benchmark (3 warmed trials, median):
+  - Sidebar: `1150.25ms` total, `-80.9%` style recalculation vs baseline.
+  - Composer + 120 skill results: `99.20ms`, `p95 = 2.90ms`, `-85.8%` style recalculation.
+  - 120-message conversation + usage dashboard: `23.60ms`, `-98.8%` style recalculation.
+- Regenerated all five 2x Retina documentation screenshots with the new provider rail.
+
+### Notes
+
+- Palette, pixel companion, day/night welcome, sidebar, Markdown, right panel, terminal, and usage dashboard behavior are unchanged.
+- Recommended with T3 Code `0.1.16` or newer.
+
 ## [1.0.0] - 2026-12-09
 
 First public flagship release of **T3 LiranCode** — a pure, zero-JavaScript, dual-mode JSON theme for **T3 Code** combining warm charcoal / warm linen aesthetics with terracotta accents, editorial polish, emotional micro-interactions, and Chrome-verified performance.

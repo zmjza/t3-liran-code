@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency headless Chrome documentation screenshot generator for T3 LiranCode v1.0.0.
+ * Zero-dependency headless Chrome documentation screenshot generator for T3 LiranCode v1.1.0.
  * Captures 5 high-DPI (2x) publication screenshots into assets/screenshots/ using the real
  * compiled t3-lirancode.json theme and real app.asar DOM hierarchy.
  */
@@ -132,7 +132,9 @@ const HOST_BASE_CSS = `
   :where([data-slot="sidebar-footer"] ul) {
     display: flex; flex-direction: row; align-items: center; justify-content: space-around; gap: 6px; padding: 4px; margin: 0;
   }
+  :where(.min-h-0) { min-height: 0; }
   :where([data-model-picker-content]) { display: flex; }
+  :where([data-model-picker-sidebar]) { display: flex; flex-direction: column; }
   :where([data-model-picker-sidebar] .min-h-full) { display: flex; }
   :where([data-model-picker-effort] [data-effort-level]) { display: flex; align-items: center; justify-content: space-between; }
   :where(header[class*="@container/usage-header"]) { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; border-bottom: 1px solid var(--border); }
@@ -181,11 +183,11 @@ function heroBodyHtml({ isDark }) {
             <div data-slot="sidebar-content" data-sidebar="content" style="display:flex;flex-direction:column;">
               <ul>
                 <li data-testid="sidebar-pinned-header"></li>
-                <li data-thread-item="true"><a data-testid="sidebar-row-slim" href="#"><div><span class="relative isolate flex shrink-0"><span class="size-4" data-slot="project-monogram" style="background:rgba(223,122,88,.18);color:var(--o);font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">T</span><span class="pointer-events-none absolute rounded-full" aria-hidden="true" style="background:var(--o);color:#fff;">3</span></span><span class="text-sm truncate">t3-liran-code · v1.0</span></div><span class="group/sidebar-status-slot"><time class="tabular-nums">2m</time></span></a></li>
+                <li data-thread-item="true"><a data-testid="sidebar-row-slim" href="#"><div><span class="relative isolate flex shrink-0"><span class="size-4" data-slot="project-monogram" style="background:rgba(223,122,88,.18);color:var(--o);font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">T</span><span class="pointer-events-none absolute rounded-full" aria-hidden="true" style="background:var(--o);color:#fff;">3</span></span><span class="text-sm truncate">t3-liran-code · v1.1</span></div><span class="group/sidebar-status-slot"><time class="tabular-nums">2m</time></span></a></li>
                 <li data-thread-item="true"><a data-testid="sidebar-row-folder" data-sidebar-parent="true" href="#"><div><span class="size-4"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg></span><span class="text-sm truncate">UI 视觉精修与测试</span></div><span class="group/sidebar-status-slot"><time class="tabular-nums">6m</time></span></a></li>
                 <li data-testid="sidebar-pinned-divider"></li>
                 <li data-testid="sidebar-working-h"><button data-testid="sidebar-working-shelf-toggle" aria-expanded="true"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg><span aria-hidden="true">Running</span><span>1</span></button></li>
-                <li data-thread-item="true"><a data-testid="sidebar-row-card" href="#"><div><div><span class="relative isolate flex shrink-0"><span class="size-4" data-slot="project-monogram" style="background:rgba(223,122,88,.18);color:var(--o);font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">O</span></span><span class="text-secondary-label">orchestrator</span><span class="group/sidebar-status-slot"><span class="font-medium"><span>Working</span><span aria-hidden="true">运行中</span></span></span></div><div><span class="text-sm truncate">构建发布 v1.0.0 截图</span></div><div class="flex items-center"><span class="text-xs truncate">main</span><span class="text-xs tabular-nums">+128/-14</span></div></div></a></li>
+                <li data-thread-item="true"><a data-testid="sidebar-row-card" href="#"><div><div><span class="relative isolate flex shrink-0"><span class="size-4" data-slot="project-monogram" style="background:rgba(223,122,88,.18);color:var(--o);font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">O</span></span><span class="text-secondary-label">orchestrator</span><span class="group/sidebar-status-slot"><span class="font-medium"><span>Working</span><span aria-hidden="true">运行中</span></span></span></div><div><span class="text-sm truncate">构建发布 v1.1.0 截图</span></div><div class="flex items-center"><span class="text-xs truncate">main</span><span class="text-xs tabular-nums">+128/-14</span></div></div></a></li>
                 <li style="list-style:none;padding:4px 0 2px;"><div role="button" data-testid="sidebar-draft-row" style="padding:7px 10px;font-size:12.5px;display:flex;align-items:center;justify-content:space-between;"><span style="font-weight:500;">草稿 · 新主题配色灵感</span><span style="font-size:11px;opacity:.68;">draft</span></div></li>
                 <li data-thread-item="true"><a data-testid="sidebar-row-card" aria-current="page" href="#"><div><div><span class="relative isolate flex shrink-0"><span class="size-4" data-slot="project-monogram" style="background:rgba(223,122,88,.18);color:var(--o);font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">L</span><span class="pointer-events-none absolute rounded-full" aria-hidden="true" style="background:var(--o);color:#fff;">2</span></span><span class="text-secondary-label">t3-liran-code</span><span class="group/sidebar-status-slot"><time class="tabular-nums">12m</time></span></div><div><span class="text-sm truncate">六态像素小柴交互动效</span></div><div class="flex items-center"><span class="text-xs truncate">feat/pet</span><span class="text-xs tabular-nums">+64/-8</span></div></div></a></li>
                 <li data-thread-item="true"><a data-testid="sidebar-row-folder" data-sidebar-parent="true" href="#"><div><span class="size-4"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg></span><span class="text-sm truncate">显卡合成动效与对比度</span></div><span class="group/sidebar-status-slot"><time class="tabular-nums">18m</time></span></a></li>
@@ -225,7 +227,7 @@ function heroBodyHtml({ isDark }) {
           <div data-timeline-row-kind="work">
             <div role="button" data-v2-item-type="reasoning" aria-expanded="true" style="display:flex;flex-direction:column;gap:4px;">
               <div style="display:flex;align-items:center;gap:6px;font-size:13px;"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/></svg><span>已思考 · 核对真实 app.asar 结构与 GPU 动效帧率</span></div>
-              <div class="ms-7">全部动效锁死在 transform + opacity 与 contain: strict 隔离框内；Chrome 三轮实测输入延迟 p95 = 2.40ms（较重构前 -81.5%）。</div>
+              <div class="ms-7">全部动效锁死在 transform + opacity 与 contain: strict 隔离框内；Chrome 三轮实测输入延迟 p95 = 2.90ms（总耗时较重构前 -81.4%）。</div>
             </div>
           </div>
           <div data-v2-item-type="subagent" style="display:flex;align-items:center;gap:6px;padding:5px 8px;font-size:13px;"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="4"/></svg><span>Subagent · WCAG AA 双模式对比度核验通过</span><svg class="lucide" style="margin-left:auto;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6"/></svg></div>
@@ -319,7 +321,7 @@ function companionAndPickerHtml() {
     ["$build", "编译打包 t3-lirancode.json", "⌘B"],
     ["$test", "运行全站静态与 WCAG 检测", "⌘T"],
     ["$benchmark", "启动无头 Chrome 性能跑分", "⌘P"],
-    ["$release", "构建并推送 v1.0.0 发行版", "↵"],
+    ["$release", "构建并推送发行版", "↵"],
   ]
     .map(
       ([k, desc, kbd], idx) => `<div data-slot="combobox-item" role="menuitem" ${idx === 0 ? 'aria-selected="true" data-selected="true"' : ""}>
@@ -361,22 +363,30 @@ function companionAndPickerHtml() {
           <div class="flex flex-col min-h-0">
             <div data-model-picker-content="true">
               <div data-model-picker-sidebar="true">
-                <div>
-                  <div class="min-h-full">
+                <div class="min-h-0 flex-1 overflow-y-auto">
+                  <div class="relative flex min-h-full flex-col gap-1 p-1">
                     <div data-model-picker-provider="favorites"><button type="button" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg></button></div>
                     <div aria-hidden="true" class="border-b"></div>
                     <div data-model-picker-provider="openai"><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/></svg></button></div>
                     <div data-model-picker-provider="anthropic"><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/></svg></button></div>
+                    <div data-model-picker-provider="antigravity"><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l8-13 8 13H4z"/></svg></button></div>
                   </div>
                 </div>
+                <div class="shrink-0 p-1 pt-0"><button type="button" aria-label="Add provider"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button></div>
               </div>
-              <div>
+              <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
                 <label style="display:block;"><div><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/></svg><input data-slot="combobox-input" placeholder="搜索模型..." /></div></label>
                 <div class="virtualized-scroll-fade">
-                  <div data-slot="combobox-item" aria-selected="true" data-selected="true"><div data-slot="combobox-item-content"><div>Orchestrator (Neon)</div></div><span data-slot="kbd">⌘1</span></div>
-                  <div data-slot="combobox-item"><div data-slot="combobox-item-content"><div>Claude Sonnet 4.6</div></div><span data-slot="kbd">⌘2</span></div>
-                  <div data-slot="combobox-item"><div data-slot="combobox-item-content"><div>GPT-5.4 Codex</div></div><span data-slot="kbd">⌘3</span></div>
-                  <div data-slot="combobox-item"><div data-slot="combobox-item-content"><div>Gemini 3.1 Pro</div></div><span data-slot="kbd">⌘4</span></div>
+                  <div data-slot="combobox-item"><div data-slot="combobox-item-content"><div>SWE-2.1 · Devin</div></div><span data-slot="kbd">⌘2</span></div>
+                  <div data-slot="combobox-item" aria-selected="true" data-selected="true"><div data-slot="combobox-item-content"><div>DeepSeek V4.1 Flash · WorkBuddy</div></div><span data-slot="kbd">⌘3</span></div>
+                  <div data-slot="combobox-item"><div data-slot="combobox-item-content"><div>Orchestrator (Neon) A1</div></div><span data-slot="kbd">⌘4</span></div>
+                  <div data-slot="combobox-item"><div data-slot="combobox-item-content"><div>Orchestrator (Neon) A2</div></div><span data-slot="kbd">⌘5</span></div>
+                  <div data-slot="combobox-item"><div data-slot="combobox-item-content"><div>Orchestrator (Neon) A3</div></div><span data-slot="kbd">⌘6</span></div>
+                  <div data-slot="combobox-item"><div data-slot="combobox-item-content"><div>Orchestrator (Neon) A4</div></div><span data-slot="kbd">⌘7</span></div>
+                  <div data-slot="combobox-item"><div data-slot="combobox-item-content"><div>Orchestrator (Neon) A5</div></div><span data-slot="kbd">⌘8</span></div>
+                  <div data-slot="combobox-item"><div data-slot="combobox-item-content"><div>Claude Sonnet 4.6</div></div><span data-slot="kbd">⌘9</span></div>
+                  <div data-slot="combobox-item"><div data-slot="combobox-item-content"><div>GPT-5.4 Codex</div></div><span data-slot="kbd">⌘0</span></div>
+                  <div data-slot="combobox-item"><div data-slot="combobox-item-content"><div>Gemini 3.1 Pro</div></div><span data-slot="kbd">⌘-</span></div>
                 </div>
               </div>
             </div>
